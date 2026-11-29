@@ -56,7 +56,7 @@ public class GameEventBroadcaster {
         HandParticipantDTO dto = new HandParticipantDTO(
                 handId == null ? "WAITING_FOR_HAND" : handId,
                 seat.getUsername(), seat.getSeatIndex(), "HIDDEN",
-                seat.getChipsOnTable(), seat.getChipsOnTable(), 0, false, false, false
+                seat.getChipsOnTable(), seat.getChipsOnTable(), 0, false
         );
         networkOutboundPool.submit(() -> observers.forEach(o -> o.onNewSeatOccupied(dto)));
     }
@@ -161,8 +161,6 @@ public class GameEventBroadcaster {
                 0,
                 0,
                 0,
-                false,
-                false,
                 false
         );
     }
@@ -208,9 +206,8 @@ public class GameEventBroadcaster {
                 seat.getChipsOnTable(),
                 seat.getCurrentRoundBet(),
                 0,
-                false,
-                false,
-                isWinner // FIX 2: Corrected data position mapping
+                false
+                // FIX 2: Corrected data position mapping
         );
     }
 

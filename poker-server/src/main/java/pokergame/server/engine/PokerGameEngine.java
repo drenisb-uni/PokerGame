@@ -7,13 +7,11 @@ import pokergame.engine.GameState;
 import pokergame.engine.IGameEventListener;
 import pokergame.engine.IPublicActionAPI;
 import pokergame.engine.commands.PlayerCommand;
-import pokergame.server.bot.BotManager;
 import pokergame.server.domain.model.Deck;
 import pokergame.server.domain.model.TableSeat;
 import pokergame.server.domain.repository.IPlayerRepository;
 import pokergame.domain.rules.*;
 import pokergame.server.domain.rules.HandRanker;
-import pokergame.server.engine.actor.TableActor;
 
 import java.util.*;
 import java.util.concurrent.Executors;
@@ -503,8 +501,6 @@ public class PokerGameEngine implements IPublicActionAPI {
                         seat.getChipsOnTable(),
                         seat.getChipsOnTable(),
                         0,
-                        false,
-                        false,
                         false
                 ))
                 .toList();

@@ -8,9 +8,8 @@ public record HandParticipantDTO(
         int startChips,
         int endChips,
         int netProfit,
-        boolean hasFolded, // ADDED: Crucial for UI updates
-        boolean isAllIn,   // ADDED: Crucial for UI updates
-        boolean isWinner
+        boolean hasFolded // ADDED: Crucial for UI updates
+        // ADDED: Crucial for UI updates
 ) {
     /**
      * Compact Constructor: Runs automatically on every instantiation.
@@ -35,9 +34,8 @@ public record HandParticipantDTO(
                 startChips,
                 endChips,
                 0,          // netProfit
-                hasFolded,
-                isAllIn,
-                false       // isWinner
+                hasFolded
+                // isWinner
         );
     }
 
@@ -60,9 +58,7 @@ public record HandParticipantDTO(
                 this.startChips,
                 this.endChips,
                 this.netProfit,
-                this.hasFolded,
-                this.isAllIn,
-                this.isWinner
+                this.hasFolded
         );
     }
 }

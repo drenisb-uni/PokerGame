@@ -1,4 +1,12 @@
+using System;
+
 namespace Networking
 {
-    public record OutboundActionPayload();
+    [Serializable]
+    public class OutboundActionPayload
+    {
+        public string action;
+        public int amount;
+        public string tableId;
+    }
 }
