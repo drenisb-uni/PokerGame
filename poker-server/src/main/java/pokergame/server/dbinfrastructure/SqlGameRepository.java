@@ -193,7 +193,7 @@ public class SqlGameRepository implements IGameRepository {
                 insertStmt.setInt(5, handParticipant.startChips());
                 insertStmt.setInt(6, handParticipant.endChips());
                 insertStmt.setInt(7, handParticipant.netProfit());
-                insertStmt.setBoolean(8, handParticipant.isWinner());
+                insertStmt.setBoolean(8, handParticipant.hasFolded());
                 insertStmt.executeUpdate();
             }
         } catch (SQLException e) {
