@@ -1,21 +1,30 @@
-# Unity Client Rules (`poker-client-unity`)
+# Unity Client — UI-Only Agent Rules
 
-## Technical Stack & Packages
-- **JSON:** Always use `Newtonsoft.Json` (`[JsonProperty("camelCase")]`, `JObject`, `JArray`). Never use `UnityEngine.JsonUtility` for server DTOs or dictionaries.
-- **C# Compatibility:** Use standard `[Serializable]` classes (not C# `record` types) to avoid Unity `IsExternalInit` compiler errors.
-- **WebSockets:** Use `endel/NativeWebSocket` (`com.endel.nativewebsocket`) and dispatch `DispatchMessageQueue()` from a persistent `AppBootstrap` MonoBehaviour in `Update()`.
-- **UI:** Use uGUI + TextMeshPro (`TMPro`) for the prototype.
+## Scope: UI Layer Only
+Your sole responsibility in this Unity project is designing, building, and wiring the **user interface**.
 
-## Threading & Lifecycle
-- Any callback originating from WebSocket or async network code that touches Unity APIs (`SceneManager`, UI text, buttons, `GameObject`) MUST be marshalled via `UnityMainThreadDispatcher.Enqueue(...)`.
-- Never use `async void` inside service/API classes; use `async Task` (only UI button click handlers may use `async void` with try/catch).
-- Every `EventBus.Subscribe` call in a `MonoBehaviour` or handler MUST have a matching `EventBus.Unsubscribe` in `OnDisable()` or `Dispose()`.
+### Allowed (Create / Modify)
+- Dedicated UI scripts under `Assets/Scripts/UI/` (or the project's existing UI scripts folder).
+- UI prefabs, Canvas layouts, UI Toolkit files (`.uxml`, `.uss`), UI animations, and UI-specific shaders/materials.
+- UI visual assets (minimal vector sprites, procedural UI graphics, icons, card art) placed inside a dedicated UI assets folder (e.g., `Assets/UI/`).
+- Thin UI presenter/adapter scripts that connect the new UI to existing client events.
+- A standalone UI preview/sandbox scene (e.g., `Assets/Scenes/PokerUIPreview.unity`) for testing states and swipe gestures without altering main gameplay scenes.
 
-## Directory Layout
-Place all generated scripts strictly under:
-- `Assets/Scripts/Core/Models/` (DTOs & domain models)
-- `Assets/Scripts/Core/Services/` (`GameContext`, `AppBootstrap`, `SceneNavigationService`)
-- `Assets/Scripts/Core/Utils/` (`EventBus`, `CardParser`, `UnityMainThreadDispatcher`)
-- `Assets/Scripts/Networking/` (`AuthNetworkClient`, `ProfileNetworkClient`, `PokerWebSocketClient`, `WebSocketClientApi`, `TableNetworkMessageHandler`)
-- `Assets/Scripts/View/` (UI Controllers)
-- `Assets/Editor/` (Editor tooling / scene builders)
+### Forbidden (Strictly Read-Only — Do Not Modify)
+- **Game logic & rules:** Hand evaluation, betting rules, turn validation, state machines, card/deck logic.
+- **Networking & backend:** Network managers, sockets, RPCs, HTTP/API clients, DTOs, authentication, serialization.
+- **Core architecture:** Entry points, dependency injection/service locators, audio/save systems, third-party plugins.
+- **Project configuration:** `ProjectSettings/`, `Packages/manifest.json`, and `Packages/packages-lock.json` (do **not** add, remove, or upgrade Unity packages without explicit user approval).
+- **Meta files:** Never manually delete, alter, or regenerate existing `.meta` GUIDs.
+
+## Integration Rules
+1. **Read-Only Discovery:** You may *read* existing client controllers, models, and event definitions to understand what data and callbacks are available.
+2. **Decoupled Binding:** Connect the UI to gameplay strictly through C# events, interfaces, or a thin UI adapter class. Never refactor or alter existing gameplay or networking scripts to accommodate the UI.
+3. **Zero Breaking Changes:** If an existing controller does not expose an event or property the UI needs, stub the hook inside the UI adapter with a clear `// TODO:` comment and notify the user rather than modifying the core controller.
+4. **Scene Safety:** Prefer building modular UI prefabs over editing complex existing `.unity` scene files directly, to avoid YAML merge conflicts or broken references.
+
+## Pre-Flight Verification
+Before writing or editing files, briefly state:
+1. Which existing client files you read (read-only) to understand the interface.
+2. The exact list of UI file paths you will create or modify inside `client/Assets/`.
+3. Confirmation that no gameplay, networking, or project settings files will be touched.

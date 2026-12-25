@@ -27,7 +27,7 @@ public class HikariDSProvider {
             }
 
             // Fallbacks matching your explicit credentials if application.properties keys are absent
-            String url = props.getProperty("db.url", "jdbc:mysql://localhost:3306/poker_db?useSSL=false&serverTimezone=UTC");
+            String url = props.getProperty("db.url", "jdbc:mysql://localhost:3306/poker_db");
             String user = props.getProperty("db.username", "root");
             String pass = props.getProperty("db.password", "11X.gjiaDB");
 
